@@ -9,7 +9,6 @@ public class DungeonQuest {
     static int steps = 0;
     static boolean hasKey = false;
 
-    // Random number generator
     static Random random = new Random();
 
     // Monster statistics using parallel arrays
@@ -20,8 +19,7 @@ public class DungeonQuest {
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
-
-        // Create the dungeon map (10 x 10)
+        
         String[] rows = {
                 "##########",
                 "#...M...E#",
@@ -41,8 +39,7 @@ public class DungeonQuest {
         for (int i = 0; i < 10; i++) {
             map[i] = rows[i].toCharArray();
         }
-
-        // Starting player position
+        
         int playerRow = 1;
         int playerCol = 1;
 
@@ -59,7 +56,6 @@ public class DungeonQuest {
         // Main game loop
         while (gameRunning) {
 
-            // Display map and player status
             printMap(map, playerRow, playerCol);
             printStatus();
 
@@ -205,7 +201,7 @@ public class DungeonQuest {
 
             } else {
 
-                // Normal movement
+            
                 playerRow = newRow;
                 playerCol = newCol;
                 steps++;
@@ -266,7 +262,6 @@ public class DungeonQuest {
         input.close();
     }
 
-    // Read a line of input, exiting cleanly if input has closed (Ctrl+D / Ctrl+Z)
     public static String readLine(Scanner input) {
 
         if (!input.hasNextLine()) {
